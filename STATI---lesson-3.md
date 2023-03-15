@@ -39,7 +39,7 @@ export default function App() {
     <AssetExample
       title={item.title}
       img={item.image}
-+     onPress={(item) => console.log(item)}
++     quandoPremuto={(item) => console.log(item)}
     />
   );
   ...
@@ -62,6 +62,7 @@ Per usare gli stati dobbiamo importartli:
 "useState" è un Hook di React che consente di aggiungere uno state locale a un componente funzionale. Questo hook restituisce un array con due elementi: il primo elemento è il valore dello state, mentre il secondo elemento è una funzione per aggiornare il valore dello state. In pratica, useState è una funzione che viene utilizzata per mantenere lo stato interno di un componente funzionale e aggiornarlo, quando necessario, a seguito di eventi o interazioni dell'utente.
 
 Se volessimo modificare il titolo della "card" selezionata, potremmo fare nel seguente modo:
+
 1. aggiungere ad AssetExample un prop che dice se la CARD è stata selezionata:
 
 `selected={selectedItem && selectedItem.id === item.id}`
