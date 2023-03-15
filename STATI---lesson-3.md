@@ -74,3 +74,98 @@ Se volessimo modificare il titolo della "card" selezionata, potremmo fare nel se
 3. Nel componente AssetExample riscrivo la funzione "onPress()" 
 
 `onPress={() => setSelectedItem(item)}`
+
+Adesso vedremo la scheda selezionata dal titolo...
+
+### Text Input
+Vediamo un altro componente che potrebbe essere utile... un modo per chiedere all'utente di inserire del testo
+```
+      <TextInput
+          style={styles.input}
+          placeholder="LA MIA PRIMA APP!"
+          returnKeyType="search"
+          onChangeText={setText}
+          onSubmitEditing={console.log(text)}>
+          value={text}
+      </TextInput>
+```
+L'attributo `onChangeText={setText}` va a inserire il testo digitato nella variabile di STATO "text" che dobbiamo inserire nella nostra App()
+`const [text, setText] = useState();`
+
+L'attributo `returnKeyType="search"` permette di personalizzare la tastiera del telefono con il return-key che mostra una lente di ingrandimento.
+
+e il relativo STYLE
+```
+  input: {
+    width: '85%',
+    color: 'white',
+    borderColor: 'white',
+    height: 40,
+    margin: 20,
+    borderWidth: 1,
+    padding: 10,
+  },
+```
+
+### Icons
+Possiamo usare svariate ICONS nella nostra APP, quelle che scegliamo dobbiamo importarle per usarle: `import { MaterialIcons } from '@expo/vector-icons';`
+
+e le possiamo usare mediante il componente associato `<MaterialIcons name="search" size={24} color="white" />`
+
+Il nome(name) seleziona quale ICON ci interessa usare.
+
+Possiamo usare il componente `<TouchableOpacity` per trasformare l'ICONA in un pulsante:
+```
+        <TouchableOpacity
+          onPress={() => {
+            console.log(text);
+            setText('');
+          }}>
+          <MaterialIcons name="search" size={24} color="white" />
+        </TouchableOpacity>
+
+```
+
+Visto che lo vogliamo a fianco del TextInput, lo possiamo inerire in una `View` :
+
+```
+      <View style={styles.search}>
+        <TextInput
+          style={styles.input}
+          placeholder="LA MIA PRIMA APP"
+          returnKeyType="search"
+          onSubmitEditing={handleSubmit}
+          onChangeText={(txt) => {
+            inputText = txt;
+          }}
+          value={text}></TextInput>
+        <TouchableOpacity
+          onPress={() => {
+            console.log(text);
+            setText('');
+          }}>
+          <MaterialIcons name="search" size={24} color="white" />
+        </TouchableOpacity>
+      </View>
+
+```
+opportunamente stilizzato:
+```
+  input: {
+    width: '85%',
+    color: 'white',
+    borderColor: 'white',
+    height: 40,
+    borderWidth: 1,
+    padding: 10,
+    marginRight: 20,
+  },
+  search: {
+    width: '90%',
+    margin: 20,
+    flexDirection: 'row',
+    fontSize: 18,
+    fontWeight: 'bold',
+    
+  },
+```
