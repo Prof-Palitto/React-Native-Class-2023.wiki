@@ -126,7 +126,7 @@ Possiamo usare il componente `<TouchableOpacity` per trasformare l'ICONA in un p
 
 ```
 
-Visto che lo vogliamo a fianco del TextInput, lo possiamo inerire in una `View` :
+Visto che vogliamo l'icona a fianco del TextInput, li possiamo inerire entrambi in una `View` :
 
 ```
       <View style={styles.search}>
@@ -140,13 +140,20 @@ Visto che lo vogliamo a fianco del TextInput, lo possiamo inerire in una `View` 
           }}
           value={text}></TextInput>
         <TouchableOpacity
-          onPress={() => {
-            console.log(text);
-            setText('');
-          }}>
+          onPress={() => {handleSubmit}
+        >
           <MaterialIcons name="search" size={24} color="white" />
         </TouchableOpacity>
       </View>
+
+```
+Inoltre, visto che il pulsante inserito ha la stessa funzionalità del "RETURN", inseriamo la funzionalità all'interno di una funzione che verrà opportunamente eseguita nei due casi:
+```
+  const handleSubmit = () => {
+    console.log('SUBMIT: ' + text);
+    inputText = '';
+    setText('');
+  };
 
 ```
 opportunamente stilizzato:
