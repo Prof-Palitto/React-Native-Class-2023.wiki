@@ -259,5 +259,7 @@ L'istanzazione del componente "Modal" con i suoi attributi che sono "self-explan
 #### Challange exercise
 Come faccio a fermare la "Modal Window" più in basso?
 
-#### Challange exercise
+#### Final Challange exercise
 Includi nel codice sviluppato prima una finestra Modale che si apre quando una scheda viene selezionata per mostrare dei dettagli della scheda, premuto il pulsante di chiusura la scheda Modale si chiude e la scheda nella schermata principale viene de-selezionata.
+
+Sostituisci il pulsante cone una ICONA MaterialDesign con il simbolo per CLOSE (crea un componente "CustumButton")
