@@ -61,6 +61,7 @@ Per usare gli stati dobbiamo importartli:
 ## Hooks
 "useState" è un Hook di React che consente di aggiungere uno state locale a un componente funzionale. Questo hook restituisce un array con due elementi: il primo elemento è il valore dello state, mentre il secondo elemento è una funzione per aggiornare il valore dello state. In pratica, useState è una funzione che viene utilizzata per mantenere lo stato interno di un componente funzionale e aggiornarlo, quando necessario, a seguito di eventi o interazioni dell'utente.
 
+### Modifica della schermata a seconda della scheda selezionata
 Se volessimo modificare il titolo della "card" selezionata, potremmo fare nel seguente modo:
 
 1. aggiungere ad AssetExample un prop che dice se la CARD è stata selezionata:
@@ -71,11 +72,14 @@ Se volessimo modificare il titolo della "card" selezionata, potremmo fare nel se
 
 `<Text style={styles.compParagraph}>{props.selected ? `SELEZIONATO: ${props.title}` : props.title}</Text>`
 
-3. Nel componente AssetExample riscrivo la funzione "onPress()" 
+3. Nel componente AssetExample riscrivo la funzione "quandoPremuto()" 
 
-`onPress={() => setSelectedItem(item)}`
+`quandoPremuto={() => setSelectedItem(item)}`
 
 Adesso vedremo la scheda selezionata dal titolo...
+
+#### Challange exercise
+Come cambieresti la funzione "quandoPremuto()" per far si che quando premuta la scheda già selezionata venga de-selezionata?
 
 ### Text Input
 Vediamo un altro componente che potrebbe essere utile... un modo per chiedere all'utente di inserire del testo
@@ -176,3 +180,81 @@ opportunamente stilizzato:
     
   },
 ```
+#### Challange exercise
+fai in modo che una volta selezionata una scheda, quando inserito il testo nel TextInput venga mostrato nella scheda selezionata nella parte bassa della scheda dopo l'immagine.
+
+## Finestra Modale
+Un modo per visualizzare dei dettagli di una scheda selezionata potrebbe essere espandendo l'area dello schermo in cui mostrarne il contenuto, arricchendo le informazioni mostrate dato l'extra spazio disponibile per la scheda.
+
+Un modo per farlo è quello di creare una finestra modale, Nel seguente esempio creiamo una finestra "principale" con un bottone, quando premiamo il bottone, viene aperta una finestra "secondaria" che si sovrappone a quella "principale" con delle info e un bottone per chiudere la finestra "secondaria".
+
+Apri un nuovo SNACK e copia ed incolla il seguente codice:
+```diff
+import React, { useState } from 'react';
+! import { Modal, Button, Text, View, StyleSheet } from 'react-native';
+
+const ModalExample = () => {
+!  const [modalVisible, setModalVisible] = useState(false);
+
+  return (
+    <View
+      style={{
+        borderColor: 'black',
+        borderWidth: 1,
+        flex: 1,
+        backgroundColor: 'orange',
+        alignItems: 'center',
+      }}>
+      <View style={{ width: '50%', marginTop: 50}}>
+!        <Button
+          title="Open Modal"
+!          onPress={() => setModalVisible(true)}
+        />
+      </View>
+!      <Modal
+!       visible={modalVisible}
+!        animationType="slide"
+!        onRequestClose={() => setModalVisible(false)}
+!        transparent={true}>
+        <View
+          style={{
+            borderColor: 'blue',
+            borderWidth: 1,
+            margin: 50,
+            backgroundColor: 'gray',
+            alignItems: 'center',
+          }}>
+          <Text>This is a modal window!</Text>
+          <View style={{ width: '50%', padding: 10 }}>
+!            <Button
+              title="Close Modal"
+!              onPress={() => setModalVisible(false)}
+            />
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+};
+
+export default ModalExample;
+```
+In questo codice notate le seguenti linee di codice: 
+
+`import { Modal,...} from 'react-native';` dove importiamo il componente "Modal" dalla librearia "react-native"
+
+`const [modalVisible, setModalVisible] = useState(false);` l'utilizzo di uno STATO per indicare se la finestra Modale sia visibile o meno
+
+`onPress={() => setModalVisible(true)}` l'attributo "onPress" del bottone della finestra "principale" che se premuto setta la finestra Modale visibile
+
+```
+      <Modal
+        visible={modalVisible}
+        animationType="slide"
+        onRequestClose={() => setModalVisible(false)}
+        transparent={true}>
+```
+L'istanzazione del componente "Modal" con i suoi attributi che sono "self-explanatory"
+
+#### Challange exercise
+Includi nel codice sviluppato prima una finestra Modale che si apre quando una scheda viene selezionata per mostrare dei dettagli della scheda, premuto il pulsante di chiusura la scheda Modale si chiude e la scheda nella schermata principale viene de-selezionata.
