@@ -257,4 +257,7 @@ In questo codice notate le seguenti linee di codice:
 L'istanzazione del componente "Modal" con i suoi attributi che sono "self-explanatory"
 
 #### Challange exercise
+Come faccio a fermare la "Modal Window" più in basso?
+
+#### Challange exercise
 Includi nel codice sviluppato prima una finestra Modale che si apre quando una scheda viene selezionata per mostrare dei dettagli della scheda, premuto il pulsante di chiusura la scheda Modale si chiude e la scheda nella schermata principale viene de-selezionata.
