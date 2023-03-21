@@ -104,3 +104,34 @@ opportunamente stilizzato:
 #### Challange exercise
 fai in modo che una volta selezionata una scheda, quando inserito il testo nel TextInput, il testo venga inserito  nella parte bassa della scheda dopo l'immagine della scheda selezionata.
 
+### OMDb API
+La documentazione per [OMDb API](https://www.omdbapi.com/) descrive le varie opzioni che mette a disposizione.
+
+Ognuno può [richiedere le KEY](https://www.omdbapi.com/apikey.aspx) con accesso gratuito fino a 1000 interrogazioni al giorno
+
+Per risparmiare tempo oggi potete usare la mia KEY.
+
+Dalla documentazione possiamo risalire a come accedere al Db e inseriamo nel nostro codice il seguente comando `const API_URL = 'http://www.omdbapi.com/?i=tt3896198&apikey=c4bfce58';`
+
+Se dovessimo fare la ricerca di film contente la parola "matteo", dovremmo usare il segente URL: `https://www.omdbapi.com/?i=tt3896198&apikey=c4bfce58&s=matteo`.
+
+Notate come alla fine dell'API_URL è stato aggiunto `&s=matteo`.
+
+Prendiamo tale URL e inseriamolo nella barra degli indirizzi di un Browser e otteniamo la seguente risposta:
+```
+{"Search":[{"Title":"Don Matteo","Year":"2000–","imdbID":"tt0178132","Type":"series","Poster":"https://m.media-amazon.com/images/M/MV5BZmZkY2JjOTMtMDc3Ni00OGIwLWFjYzktYWUyNjY0NGI4NmY5XkEyXkFqcGdeQXVyMTcxNTM0OQ@@._V1_SX300.jpg"},{"Title":"Sopralluoghi in Palestina per il vangelo secondo Matteo","Year":"1965","imdbID":"tt0059741","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMTIwNjU3OTIxNV5BMl5BanBnXkFtZTcwMjk0NDQzMQ@@._V1_SX300.jpg"},{"Title":"Matteo Falkone","Year":"1960","imdbID":"tt1992179","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BZDQyODE1YjMtNjU3Ni00MTY3LThhZmUtMjJlZTRiOTNjZWI5L2ltYWdlXkEyXkFqcGdeQXVyNTkyMTcwODg@._V1_SX300.jpg"},{"Title":"Don Matteo: A Conversation with Milena Miconi","Year":"2013","imdbID":"tt2820902","Type":"movie","Poster":"N/A"},{"Title":"Matteo Garrone: The Player","Year":"2013","imdbID":"tt3219552","Type":"movie","Poster":"N/A"},{"Title":"Matteo Setti","Year":"2014","imdbID":"tt3640780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMjIzNjgzNzUyOF5BMl5BanBnXkFtZTgwNzM5OTg1MTE@._V1_SX300.jpg"},{"Title":"La vocazione di San Matteo","Year":"1984","imdbID":"tt3767144","Type":"movie","Poster":"N/A"},{"Title":"Don Matteo with Ron Rafael Shimshilashvili","Year":"2014","imdbID":"tt4326642","Type":"movie","Poster":"N/A"},{"Title":"Jade et Mattéo","Year":"2015","imdbID":"tt5128780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMDNiYWZiNzktZGYwYS00MmI0LTlmZWQtZDkxNzEwYjFhMWQxXkEyXkFqcGdeQXVyNDgyMDY4NTc@._V1_SX300.jpg"},{"Title":"Matteo","Year":"1990","imdbID":"tt5359638","Type":"movie","Poster":"N/A"}],"totalResults":"15","Response":"True"}
+```
+
+Cioè viene restituito un Oggetto contenete i seguenti 3 attributi:
+Search: il cui valore è la lista della ricerca
+totalResults: il cui valore riporta il numero di risultati trovati
+Response: il cui valore è "True" (restituisce "False" in caso di nessun risultato trovato o di errore)
+
+Andiamo ad analizzare la lista della ricerca...
+viene restituito un []Array, al cui interno troviamo la lista di oggetti, ognuno con i dati di un film:
+Title: titolo
+Year: Anno
+imdbID: un codice che identifica il film all'interno del DB
+Type: il cui valore identifica il TIPO di film (film, serie televisiva, episodio)
+Poster: il cui valore è l'URL dell'immagine del poster del film... (nel caso non fosse disponibile viene restituito "N/A")
+
