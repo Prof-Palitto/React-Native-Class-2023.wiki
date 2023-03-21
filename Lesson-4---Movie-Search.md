@@ -186,3 +186,10 @@ La programmazione asincrona si riferisce all'esecuzione di operazioni in modo no
 
 La programmazione multi-tasking, invece, si riferisce alla capacità di un sistema operativo di eseguire più processi/tasks contemporaneamente, condividendo la CPU e la memoria del computer. In questo caso, ogni processo ha un proprio flusso di controllo separato e può eseguire le proprie operazioni in modo indipendente, senza influire sugli altri processi/tasks in esecuzione. La programmazione multi-tasking può essere usata per aspettare una operazione di I/O senza interrompere tutto il programma (che è l'insieme delle varie tasks) ma interrompe solamente il task responsabile di ricevere e gestire l'operazione di I/O, come avviene con le funzioni asincrone.
 
+### Challange
+Adatta l'applicazione fino ad ora sviluppata per  fare la ricerca dei film data le parole chiave e per ogni film mostrare una scheda nel seguente formato: 
+![image](https://user-images.githubusercontent.com/94290557/226719349-0d034a69-e12d-4e6b-83f8-ffb683fbb50e.png)
+
+#### NOTA: come visualizzare una immagine dato il suo URI
+`<Image style={styles.logo} source={{uri: movie.Poster}} />`
+
