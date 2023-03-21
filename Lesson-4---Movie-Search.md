@@ -193,8 +193,11 @@ La programmazione multi-tasking, invece, si riferisce alla capacità di un siste
 
 ### Challange
 Adatta l'applicazione fino ad ora sviluppata per  fare la ricerca dei film data le parole chiave e per ogni film mostrare una scheda nel seguente formato: 
+
 ![image](https://user-images.githubusercontent.com/94290557/226719349-0d034a69-e12d-4e6b-83f8-ffb683fbb50e.png)
 
 #### NOTA: come visualizzare una immagine dato il suo URI
 `<Image style={styles.logo} source={{uri: movie.Poster}} />`
 
+### Final Challange
+Selezionato un film dalla lista data dal risultato della ricerca, fare un nuovo accesso al OMDb per richiedere la descrizione del film e visulizzarla usando una finestra modale che mostra la descrizione sotto la scheda.
