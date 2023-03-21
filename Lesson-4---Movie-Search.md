@@ -131,7 +131,8 @@ Prendiamo tale URL e inseriamolo nella barra degli indirizzi di un Browser e ott
     {"Title":"Jade et Mattéo","Year":"2015","imdbID":"tt5128780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMDNiYWZiNzktZGYwYS00MmI0LTlmZWQtZDkxNzEwYjFhMWQxXkEyXkFqcGdeQXVyNDgyMDY4NTc@._V1_SX300.jpg"},
     {"Title":"Matteo","Year":"1990","imdbID":"tt5359638","Type":"movie","Poster":"N/A"}],
 "totalResults":"15",
-"Response":"True"}
+"Response":"True"
+}
 ```
 
 Viene restituito un Oggetto contenete i seguenti 3 attributi:
@@ -168,6 +169,10 @@ Una volta inserito il testo della ricerca e premuto il tasto con la lente avviam
     }
 ```
 Notate che la variabile di stato "text" è visibile all'interno della funzione "searchMovie" e quindi non è necessario inserirla come argomento della funzione.
+
+Notate che per trasformare la risposta di tipo "testo in formato JSON" in un oggetto di Javascript uso la linea di comando `const data = await response.json();` , che applica il metodo ".json()" per elaborare la conversione. 
+
+Per capire perchè viene usata la parola chiave "await" leggi la seguente sezione...
 
 #### Programmazione Asincrona
 
