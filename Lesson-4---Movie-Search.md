@@ -119,7 +119,16 @@ Notate come alla fine dell'API_URL è stato aggiunto `&s=matteo`.
 
 Prendiamo tale URL e inseriamolo nella barra degli indirizzi di un Browser e otteniamo la seguente risposta:
 ```
-{"Search":[{"Title":"Don Matteo","Year":"2000–","imdbID":"tt0178132","Type":"series","Poster":"https://m.media-amazon.com/images/M/MV5BZmZkY2JjOTMtMDc3Ni00OGIwLWFjYzktYWUyNjY0NGI4NmY5XkEyXkFqcGdeQXVyMTcxNTM0OQ@@._V1_SX300.jpg"},{"Title":"Sopralluoghi in Palestina per il vangelo secondo Matteo","Year":"1965","imdbID":"tt0059741","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMTIwNjU3OTIxNV5BMl5BanBnXkFtZTcwMjk0NDQzMQ@@._V1_SX300.jpg"},{"Title":"Matteo Falkone","Year":"1960","imdbID":"tt1992179","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BZDQyODE1YjMtNjU3Ni00MTY3LThhZmUtMjJlZTRiOTNjZWI5L2ltYWdlXkEyXkFqcGdeQXVyNTkyMTcwODg@._V1_SX300.jpg"},{"Title":"Don Matteo: A Conversation with Milena Miconi","Year":"2013","imdbID":"tt2820902","Type":"movie","Poster":"N/A"},{"Title":"Matteo Garrone: The Player","Year":"2013","imdbID":"tt3219552","Type":"movie","Poster":"N/A"},{"Title":"Matteo Setti","Year":"2014","imdbID":"tt3640780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMjIzNjgzNzUyOF5BMl5BanBnXkFtZTgwNzM5OTg1MTE@._V1_SX300.jpg"},{"Title":"La vocazione di San Matteo","Year":"1984","imdbID":"tt3767144","Type":"movie","Poster":"N/A"},{"Title":"Don Matteo with Ron Rafael Shimshilashvili","Year":"2014","imdbID":"tt4326642","Type":"movie","Poster":"N/A"},{"Title":"Jade et Mattéo","Year":"2015","imdbID":"tt5128780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMDNiYWZiNzktZGYwYS00MmI0LTlmZWQtZDkxNzEwYjFhMWQxXkEyXkFqcGdeQXVyNDgyMDY4NTc@._V1_SX300.jpg"},{"Title":"Matteo","Year":"1990","imdbID":"tt5359638","Type":"movie","Poster":"N/A"}],"totalResults":"15","Response":"True"}
+{"Search":[{"Title":"Don Matteo","Year":"2000–","imdbID":"tt0178132","Type":"series","Poster":"https://m.media-amazon.com/images/M/MV5BZmZkY2JjOTMtMDc3Ni00OGIwLWFjYzktYWUyNjY0NGI4NmY5XkEyXkFqcGdeQXVyMTcxNTM0OQ@@._V1_SX300.jpg"},
+{"Title":"Sopralluoghi in Palestina per il vangelo secondo Matteo","Year":"1965","imdbID":"tt0059741","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMTIwNjU3OTIxNV5BMl5BanBnXkFtZTcwMjk0NDQzMQ@@._V1_SX300.jpg"},
+{"Title":"Matteo Falkone","Year":"1960","imdbID":"tt1992179","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BZDQyODE1YjMtNjU3Ni00MTY3LThhZmUtMjJlZTRiOTNjZWI5L2ltYWdlXkEyXkFqcGdeQXVyNTkyMTcwODg@._V1_SX300.jpg"},
+{"Title":"Don Matteo: A Conversation with Milena Miconi","Year":"2013","imdbID":"tt2820902","Type":"movie","Poster":"N/A"},
+{"Title":"Matteo Garrone: The Player","Year":"2013","imdbID":"tt3219552","Type":"movie","Poster":"N/A"},
+{"Title":"Matteo Setti","Year":"2014","imdbID":"tt3640780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMjIzNjgzNzUyOF5BMl5BanBnXkFtZTgwNzM5OTg1MTE@._V1_SX300.jpg"},
+{"Title":"La vocazione di San Matteo","Year":"1984","imdbID":"tt3767144","Type":"movie","Poster":"N/A"},
+{"Title":"Don Matteo with Ron Rafael Shimshilashvili","Year":"2014","imdbID":"tt4326642","Type":"movie","Poster":"N/A"},
+{"Title":"Jade et Mattéo","Year":"2015","imdbID":"tt5128780","Type":"movie","Poster":"https://m.media-amazon.com/images/M/MV5BMDNiYWZiNzktZGYwYS00MmI0LTlmZWQtZDkxNzEwYjFhMWQxXkEyXkFqcGdeQXVyNDgyMDY4NTc@._V1_SX300.jpg"},
+{"Title":"Matteo","Year":"1990","imdbID":"tt5359638","Type":"movie","Poster":"N/A"}],"totalResults":"15","Response":"True"}
 ```
 
 Cioè viene restituito un Oggetto contenete i seguenti 3 attributi:
@@ -135,3 +144,31 @@ imdbID: un codice che identifica il film all'interno del DB
 Type: il cui valore identifica il TIPO di film (film, serie televisiva, episodio)
 Poster: il cui valore è l'URL dell'immagine del poster del film... (nel caso non fosse disponibile viene restituito "N/A")
 
+Il formato di questa risposta risponde alla grammatica JSON (JavaScript Object Notation) molto usata per le comunicazioni di dati tra applicazioni.
+
+### la funzione di ricerca
+Una volta inserito il testo della ricerca e premuto il tasto con la lente avviamo la ricerca con la seguente funzione
+
+```
+  const searchMovie = async () => {
+    //console.log('seachMovie with title: ' + title);
+    if (text) {
+      const response = await fetch(`${API_URL}&s=${text}`);
+      const data = await response.json();
+
+      //console.log(data.Search);
+      setMovies(data.Search);
+      const fn = text.replace(/ /g, '_')+'-movieSearchResult.json'
+      console.log('filename: '+fn)
+      setFileName(fn)
+      saveObjectToFile(data.Search);
+    } else {
+      setMovies([]);
+    }
+```
+
+Notiamo innanzi tutto che la funzione "searchMovie" è asincrona, il che significa che utilizza il `async` keyword e quindi può attendere il completamento di operazioni asincrone.
+
+La funzione controlla se il valore di "text" esiste. Se esiste, la funzione procede con la chiamata di API per cercare il film con un titolo corrispondente al valore di text. Per fare questo, viene utilizzata la funzione "fetch", che è una funzione integrata in JavaScript che consente di fare richieste HTTP.
+
+La risposta di tale richiesta arriva dopo un certo tempo che dipende da tanti fattori, quali la velocità della rete informatica... quindi la funzione si deve mettere in attesa della risposta prima di continuare
