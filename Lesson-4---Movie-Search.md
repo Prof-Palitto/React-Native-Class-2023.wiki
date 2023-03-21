@@ -158,17 +158,31 @@ Una volta inserito il testo della ricerca e premuto il tasto con la lente avviam
 
       //console.log(data.Search);
       setMovies(data.Search);
-      const fn = text.replace(/ /g, '_')+'-movieSearchResult.json'
-      console.log('filename: '+fn)
-      setFileName(fn)
-      saveObjectToFile(data.Search);
     } else {
       setMovies([]);
     }
 ```
+Notate che la variabile di stato "text" è visibile all'interno della funzione "searchMovie" e quindi non è necessario inserirla come argomento della funzione.
+
+#### Programmazione Asincrona
 
 Notiamo innanzi tutto che la funzione "searchMovie" è asincrona, il che significa che utilizza il `async` keyword e quindi può attendere il completamento di operazioni asincrone.
 
 La funzione controlla se il valore di "text" esiste. Se esiste, la funzione procede con la chiamata di API per cercare il film con un titolo corrispondente al valore di text. Per fare questo, viene utilizzata la funzione "fetch", che è una funzione integrata in JavaScript che consente di fare richieste HTTP.
 
-La risposta di tale richiesta arriva dopo un certo tempo che dipende da tanti fattori, quali la velocità della rete informatica... quindi la funzione si deve mettere in attesa della risposta prima di continuare
+La risposta di tale richiesta arriva dopo un certo tempo che dipende da tanti fattori, quali la velocità della rete informatica... quindi la funzione si deve mettere in attesa della risposta prima di continuare.
+
+`await` può essere utilizzato solo all'interno di una funzione asincrona, dichiarata con la parola chiave `async`. La parola chiave `await` serve ad attendere il completamento di un'operazione asincrona, ma non ha alcun effetto al di fuori di una funzione asincrona.
+
+Quindi, se si utilizza `await` senza la parola chiave `async`, il compilatore genera un errore di sintassi, perché non può attendere il completamento di un'operazione asincrona al di fuori di una funzione asincrona.
+
+Notate che una volta ricevuto la risposta dal Servizio OMDb vine settata la variabile di stato "movies"
+
+##### APPROFONDIMENTO: Programmazione asincrona VS Programmazione multi-tasking
+
+La programmazione asincrona e la programmazione multi-tasking sono due approcci differenti per gestire l'esecuzione di processi concorrenti.
+
+La programmazione asincrona si riferisce all'esecuzione di operazioni in modo non bloccante, ovvero senza bloccare l'esecuzione di altre operazioni nel frattempo. In pratica, le operazioni asincrone vengono eseguite in background, mentre il flusso di controllo principale del programma può continuare a eseguire altre operazioni. La programmazione asincrona è spesso utilizzata per gestire operazioni di I/O (input/output), come la lettura e la scrittura di dati da un database o un file.
+
+La programmazione multi-tasking, invece, si riferisce alla capacità di un sistema operativo di eseguire più processi/tasks contemporaneamente, condividendo la CPU e la memoria del computer. In questo caso, ogni processo ha un proprio flusso di controllo separato e può eseguire le proprie operazioni in modo indipendente, senza influire sugli altri processi/tasks in esecuzione. La programmazione multi-tasking può essere usata per aspettare una operazione di I/O senza interrompere tutto il programma (che è l'insieme delle varie tasks) ma interrompe solamente il task responsabile di ricevere e gestire l'operazione di I/O, come avviene con le funzioni asincrone.
+
