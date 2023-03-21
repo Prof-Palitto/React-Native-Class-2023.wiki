@@ -134,18 +134,20 @@ Prendiamo tale URL e inseriamolo nella barra degli indirizzi di un Browser e ott
 "Response":"True"}
 ```
 
-Cioè viene restituito un Oggetto contenete i seguenti 3 attributi:
-Search: il cui valore è la lista della ricerca
-totalResults: il cui valore riporta il numero di risultati trovati
-Response: il cui valore è "True" (restituisce "False" in caso di nessun risultato trovato o di errore)
+Viene restituito un Oggetto contenete i seguenti 3 attributi:
 
-Andiamo ad analizzare la lista della ricerca...
+* Search: il cui valore è la lista della ricerca
+* totalResults: il cui valore riporta il numero di risultati trovati
+* Response: il cui valore è "True" (restituisce "False" in caso di nessun risultato trovato o di errore)
+
+Andiamo ad analizzare la lista dei film restituita dalla ricerca...
+
 viene restituito un []Array, al cui interno troviamo la lista di oggetti, ognuno con i dati di un film:
-Title: titolo
-Year: Anno
-imdbID: un codice che identifica il film all'interno del DB
-Type: il cui valore identifica il TIPO di film (film, serie televisiva, episodio)
-Poster: il cui valore è l'URL dell'immagine del poster del film... (nel caso non fosse disponibile viene restituito "N/A")
+* Title: titolo
+* Year: Anno
+* imdbID: un codice che identifica il film all'interno del DB
+* Type: il cui valore identifica il TIPO di film (film, serie televisiva, episodio)
+* Poster: il cui valore è l'URL dell'immagine del poster del film... (nel caso non fosse disponibile viene restituito "N/A")
 
 Il formato di questa risposta risponde alla grammatica JSON (JavaScript Object Notation) molto usata per le comunicazioni di dati tra applicazioni.
 
