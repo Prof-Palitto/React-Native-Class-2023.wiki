@@ -157,7 +157,7 @@ Una volta inserito il testo della ricerca e premuto il tasto con la lente avviam
 
 ```
   const searchMovie = async () => {
-    //console.log('seachMovie with title: ' + title);
+    //console.log('seachMovies containing the words: ' + text);
     if (text) {
       const response = await fetch(`${API_URL}&s=${text}`);
       const data = await response.json();
