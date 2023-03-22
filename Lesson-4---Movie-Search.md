@@ -167,6 +167,7 @@ Una volta inserito il testo della ricerca e premuto il tasto con la lente avviam
     } else {
       setMovies([]);
     }
+  }
 ```
 Notate che la variabile di stato "text" è visibile all'interno della funzione "searchMovie" e quindi non è necessario inserirla come argomento della funzione.
 
