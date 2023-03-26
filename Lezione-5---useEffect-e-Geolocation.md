@@ -1,0 +1,121 @@
+# useEffect (hook)
+## Il Problema
+Supponiamo di avere una varibile di stato **cnt** che vogliamo incrementare dal valore iniziale (0) e stampare il risultato sulla schermata della nostra App.
+```
+import React, { useState, useEffect, useRef } from 'react';
+import { Text, View, StyleSheet } from 'react-native';
+import Constants from 'expo-constants';
+
+export default function App() {
+  const [cnt, setCnt] = useState(0);
+
+  setCnt(cnt + 1);
+
+  console.log(cnt)
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.paragraph}>{cnt}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    paddingTop: Constants.statusBarHeight,
+    backgroundColor: '#ecf0f1',
+    padding: 8,
+  },
+  paragraph: {
+    margin: 24,
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+});
+```
+Eseguendo questo codice vedremo un errore di esecuzione (non di compilazione) e nel LOG vedimo numeri stampati fino a 25 dopodichè l'errore avviene.
+
+## La Diagnosi
+Il corpo di un componente viene ri-valutato ogni volta che il componente stesso viene renderizzato.
+...Ma una volta il componente App viene esguito, il contatore viene incrementato causando la schermata di dover essere aggiornata, che causa il componente a divenere ri-eseguito, generando un loop infinito.
+
+## La soluzione offerta da React
+Per meglio controllare queste dinamiche, React fornisce un HOOK chiamato "useEffect(f,[lista opzionale di dipendenze])".
+**f** è una funzione che contiene le operazioni da eseguire
+**[lista opzionale di dipendenze]** 
+* Nel caso fosse completamente omessa la funzione verrebbe eseguita ogni volta che il componente viene renderizzato
+* Nel caso in cui è vuota "[]" la funzione viene eseguita una volta solo inizialmente
+* nel caso in cui contenga delle variabili di stato, la funzione verrà eseguita una volta inizialmente e ogni volta le varibili cambiano valore.
+
+Quindi per ottenere il risultato voluto possiamo cambiare il corpo dell'App con il segunete codice:
+```
+export default function App() {
+  const [cnt, setCnt] = useState(0);
+
+  useEffect(() => {
+    //console.log(cnt);
+    setCnt(cnt + 1);
+  }, []);
+
+
+//  setCnt(cnt + 1);
+
+//  console.log(cnt)
+
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.paragraph}>{cnt}</Text>
+    </View>
+  );
+}
+```
+# Geolocation
+React-Native, ovviamente, ci permette di accedere alle risorse del telefono, tra le quali c'è la funzione di geolocalizzazione.
+
+EXPO ci fornisce una libreria per accedere a questa funzionalità:
+`import * as Location from 'expo-location';`
+
+Dalla documentazione della libreria potremmo selezionare le seguenti 2 funzioni da usare:
+* `requestForegroundPermissionsAsync()`
+* `getCurrentPositionAsync()`
+
+Come si evince dai nomi di queste funzioni, esse sono Asincrone, perchè accedono a risorse che richiedono operazioni di Input/Output
+
+La funzione `requestForegroundPermissionsAsync()` serve a richiedere l'autorizzazione per accedere alle risorse del telefono coinvolte nella localizzazione (GPS)
+
+Mentre la funzione `getCurrentPositionAsync()` ci permette di accedere alle risorse del telefono per richiedere la localizzazione del telefono stesso.
+
+```
+  const getLocation = async () => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    console.log('USE EFFECT');
+
+    if (status !== 'granted') {
+      setErrorMsg('Permission to access location was denied');
+      return;
+    }
+    const loc = await Location.getCurrentPositionAsync();
+    console.log(loc);
+    setLocation(loc);
+    setTimeout(getLocation, 5000); //richiedi la localizzazione ogni 5 sec.
+  };
+
+```
+Questo codice ci permette di verificare se l'App ha il permesso di accedere al GPS, nel caso in cui non fosse permesso, verrà richiesto all'utente di dare il suo permesso.
+
+Una volta ottenuto il permesso viene inoltrata la richiesta di localizzazione al GPS, e aspetta per una risposta.
+
+Una volta ottenuta la risposta verrà pianificata una nuova localizzazione 5 sec. dopo.
+
+Visto che questa funzione deve essere eseguita una volta sola all'inizio, dato che poi si preoccupa di ri-eseguirsi autonomamente... possiamo usare il seguente codice:
+
+```
+  useEffect(() => {
+    getLocation();
+  }, []);
+
+```
