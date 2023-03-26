@@ -120,5 +120,5 @@ Visto che questa funzione deve essere eseguita una volta sola all'inizio, dato c
 
 ```
 ### code challange
-scrivi un'applicazione che stapi  le coordinate (latitude e longitude) del telefono sullo schermo.
+scrivi un'applicazione che stampi  le coordinate del telefono (latitude e longitude) sullo schermo, le coordinate andranno aggiornate ogni 5sec.
 
