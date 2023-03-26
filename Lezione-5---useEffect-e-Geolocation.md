@@ -119,3 +119,6 @@ Visto che questa funzione deve essere eseguita una volta sola all'inizio, dato c
   }, []);
 
 ```
+### code challange
+scrivi un'applicazione che stapi  le coordinate (latitude e longitude) del telefono sullo schermo.
+
