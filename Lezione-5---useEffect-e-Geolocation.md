@@ -45,10 +45,14 @@ Il corpo di un componente (le istruzioni contenute nella funzione) viene ri-valu
 Questo loop infinito causa l'errore di esecuzione....
 
 ## La soluzione offerta da React
-Per meglio controllare queste dinamiche, React fornisce un HOOK chiamato "useEffect(f,[lista opzionale di dipendenze])".
+Per meglio controllare queste dinamiche, React fornisce un HOOK chiamato "useEffect()"
+
+sintassi: `useEffect(f,[lista opzionale di dipendenze])` dove
+
 **f** è una funzione che contiene le operazioni da eseguire
-**[lista opzionale di dipendenze]** 
-* Nel caso fosse completamente omessa la funzione verrebbe eseguita ogni volta che il componente viene renderizzato
+
+**[lista opzionale di dipendenze]** possono essere uno dei seguenti:
+* Nel caso la lista fosse completamente omessa, la funzione verrebbe eseguita ogni volta che il componente viene renderizzato
 * Nel caso in cui è vuota "[]" la funzione viene eseguita una volta solo inizialmente
 * nel caso in cui contenga delle variabili di stato, la funzione verrà eseguita una volta inizialmente e ogni volta le varibili cambiano valore.
 
