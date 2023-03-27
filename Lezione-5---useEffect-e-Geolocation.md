@@ -36,10 +36,10 @@ const styles = StyleSheet.create({
   },
 });
 ```
-Eseguendo questo codice vedremo un errore di esecuzione (non di compilazione) e nel LOG vedimo numeri stampati fino a 25 dopodichè l'errore si verifica l'errore.
+Eseguendo questo codice vedremo un errore di esecuzione (non di compilazione) e nel LOG vedimo numeri stampati fino a 25 dopodichè si verifica l'errore.
 
 ## La Diagnosi
-Il corpo di un componente (le istruzioni contenute nella funzione) viene ri-valutato ogni qual-volta che il componente stesso viene renderizzato.
+Il corpo di un componente (le istruzioni contenute nella funzione) viene ri-valutato ogni qual-volta che il componente stesso viene renderizzato (viene costruita e mostrata la schermata).
 ...Ma una volta che il componente App viene esguito, il contatore viene incrementato, causando la schermata a dover essere aggiornata, il che causa il componente(funzione) ad essere ri-eseguito, generando un loop infinito.
 
 Questo loop infinito causa l'errore di esecuzione....
