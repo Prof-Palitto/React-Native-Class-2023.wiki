@@ -80,6 +80,7 @@ export default function App() {
 React-Native, ovviamente, ci permette di accedere alle risorse del telefono, tra le quali c'è la funzione di geolocalizzazione.
 
 EXPO ci fornisce una libreria per accedere a questa funzionalità:
+
 `import * as Location from 'expo-location';`
 
 Dalla documentazione della libreria potremmo selezionare le seguenti 2 funzioni da usare:
@@ -108,15 +109,15 @@ Mentre la funzione `getCurrentPositionAsync()` ci permette di accedere alle riso
   };
 
 ```
-Questo codice ci permette di verificare se l'App ha il permesso di accedere al GPS, nel caso in cui non fosse permesso, verrà richiesto all'utente di dare il suo permesso.
+Questo codice ci permette di verificare se l'App ha il permesso di accedere al GPS, nel caso in cui non gli fosse permesso, verrà richiesto il permesso all'utente per mezzo di una pop-up window.
 
-Una volta ottenuto il permesso viene inoltrata la richiesta di localizzazione al GPS, e aspetta per una risposta.
+Una volta ottenuto il permesso, viene inoltrata la richiesta di localizzazione al GPS, e si mette in attesa di una risposta (await).
 
-Una volta ottenuta la risposta verrà pianificata una nuova localizzazione 5 sec. dopo richiamandosi in modo RECURSIVO dopo un DELAY di, appunto, 5 sec.
+Una volta ottenuta la risposta, verrà pianificata una nuova localizzazione 5 sec. dopo, richiamandosi in modo RECURSIVO dopo un DELAY di, appunto, 5 sec.
 
-Questa funzione deve essere eseguita una volta sola all'avvio dell'APPlicazione, visto che essa stessa si preoccupa di ri-eseguirsi autonomamente... 
+Questa funzione deve essere eseguita una volta sola all'avvio dell'APPlicazione, visto che essa stessa si preoccupa di ri-eseguirsi autonomamente in modo periodico. 
 
-Per ottenere ciò possiamo usare il seguente codice:
+Per ottenere la prima esecuzione all'avvio dell'App, possiamo usare il seguente codice:
 
 ```
   useEffect(() => {
