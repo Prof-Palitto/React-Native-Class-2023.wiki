@@ -36,11 +36,13 @@ const styles = StyleSheet.create({
   },
 });
 ```
-Eseguendo questo codice vedremo un errore di esecuzione (non di compilazione) e nel LOG vedimo numeri stampati fino a 25 dopodichè l'errore avviene.
+Eseguendo questo codice vedremo un errore di esecuzione (non di compilazione) e nel LOG vedimo numeri stampati fino a 25 dopodichè l'errore si verifica l'errore.
 
 ## La Diagnosi
-Il corpo di un componente viene ri-valutato ogni volta che il componente stesso viene renderizzato.
-...Ma una volta il componente App viene esguito, il contatore viene incrementato causando la schermata di dover essere aggiornata, che causa il componente a divenere ri-eseguito, generando un loop infinito.
+Il corpo di un componente (le istruzioni contenute nella funzione) viene ri-valutato ogni qual-volta che il componente stesso viene renderizzato.
+...Ma una volta che il componente App viene esguito, il contatore viene incrementato, causando la schermata a dover essere aggiornata, il che causa il componente(funzione) ad essere ri-eseguito, generando un loop infinito.
+
+Questo loop infinito causa l'errore di esecuzione....
 
 ## La soluzione offerta da React
 Per meglio controllare queste dinamiche, React fornisce un HOOK chiamato "useEffect(f,[lista opzionale di dipendenze])".
@@ -56,15 +58,12 @@ export default function App() {
   const [cnt, setCnt] = useState(0);
 
   useEffect(() => {
-    //console.log(cnt);
+    console.log(cnt);
     setCnt(cnt + 1);
   }, []);
 
-
-//  setCnt(cnt + 1);
-
 //  console.log(cnt)
-
+//  setCnt(cnt + 1);
 
   return (
     <View style={styles.container}>
@@ -83,9 +82,9 @@ Dalla documentazione della libreria potremmo selezionare le seguenti 2 funzioni 
 * `requestForegroundPermissionsAsync()`
 * `getCurrentPositionAsync()`
 
-Come si evince dai nomi di queste funzioni, esse sono Asincrone, perchè accedono a risorse che richiedono operazioni di Input/Output
+Come si evince dai nomi di queste funzioni, esse sono Asincrone, perchè accedono a risorse che richiedono operazioni di Input/Output.
 
-La funzione `requestForegroundPermissionsAsync()` serve a richiedere l'autorizzazione per accedere alle risorse del telefono coinvolte nella localizzazione (GPS)
+La funzione `requestForegroundPermissionsAsync()` serve a richiedere l'autorizzazione per accedere alle risorse del telefono coinvolte nella localizzazione (GPS).
 
 Mentre la funzione `getCurrentPositionAsync()` ci permette di accedere alle risorse del telefono per richiedere la localizzazione del telefono stesso.
 
@@ -109,9 +108,11 @@ Questo codice ci permette di verificare se l'App ha il permesso di accedere al G
 
 Una volta ottenuto il permesso viene inoltrata la richiesta di localizzazione al GPS, e aspetta per una risposta.
 
-Una volta ottenuta la risposta verrà pianificata una nuova localizzazione 5 sec. dopo.
+Una volta ottenuta la risposta verrà pianificata una nuova localizzazione 5 sec. dopo richiamandosi in modo RECURSIVO dopo un DELAY di, appunto, 5 sec.
 
-Visto che questa funzione deve essere eseguita una volta sola all'inizio, dato che poi si preoccupa di ri-eseguirsi autonomamente... possiamo usare il seguente codice:
+Questa funzione deve essere eseguita una volta sola all'avvio dell'APPlicazione, visto che essa stessa si preoccupa di ri-eseguirsi autonomamente... 
+
+Per ottenere ciò possiamo usare il seguente codice:
 
 ```
   useEffect(() => {
@@ -120,5 +121,5 @@ Visto che questa funzione deve essere eseguita una volta sola all'inizio, dato c
 
 ```
 ### code challange
-scrivi un'applicazione che stampi  le coordinate del telefono (latitude e longitude) sullo schermo, le coordinate andranno aggiornate ogni 5sec.
+scrivi un'applicazione che stampi  le coordinate del telefono (latitude e longitude) sullo schermo; le coordinate andranno aggiornate ogni 5sec.
 
