@@ -176,7 +176,7 @@ NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato
 Inoltre notate la "strana" sintassi `[...turinLocations]`, questo è per dire di usare una "shallow copy" della lista già esistente in memoria del computer, questo permette di non replicare all'interno della memoria del computer la lista, rendendo il codice più snello ed efficiente.
 ```
 ### Le funzioni accessorie
-La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell'utente
+La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell'utente, aggionata ogni 10 secondi.
 
 Per dettagli vedi Lezione 5
 ```
@@ -191,8 +191,13 @@ Per dettagli vedi Lezione 5
     const loc = await Location.getCurrentPositionAsync();
     console.log(loc);
     setLocation(loc);
-    setTimeout(getLocation, 10000);
+    setTimeout(getLocation, 10000); // richiamo in modo recursivo la funzione stessa ogni 10 sec.
   };
+
+  useEffect(() => { // il seguente codice viene eseguito una sola volta all'avvio dell'APP
+    setTimeout(getLocation, 1000);  
+  }, []);
+
 ```
 La funzione per ordinare i centri di raccolta in base alla distanza dalla posizione attuale dell'utente
 
@@ -261,7 +266,161 @@ Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEff
   }, [location]);
 ```
 
+### La schermata 
+```
+  return (
+    <ImageBackground
+      source={require('./assets/background.jpeg')}
+      style={{ width: '100%', height: '100%' }}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.paragraph}>J.C.Maxwell</Text>
+          </View>
+        </View>
+        <View>
+          <Text style={styles.paragraph}>{text.current}</Text>
+        </View>
+        {cards.map(
+          (card, index) =>
+              <CARD
+                key={index}
+                props={card}
+              />
+        )}
+      </View>
+    </ImageBackground>
+  );
+}
+```
+e il relativo styles
+```
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingTop: Constants.statusBarHeight,
+    paddingLeft: 10,
+    paddingRight: 10,
+  },
 
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+  },
+
+  paragraph: {
+    color: 'white',
+    margin: 12,
+    fontSize: 18,
+    fontWeight: 'bold',
+    //textAlign: 'left',
+  },
+
+  iconContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    //alignItems: 'center',
+  },
+});
+```
+### Il componente CARD
+```
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import DriveDirectionButton from './DriveDirectionButton';
+
+const CARD = (props) => {
+  const [mini, setMini] = useState(true);
+
+  return (
+    <View style={styles.cardContainer}>
+      <View style={styles.header}>
+        <Text>{props.distance}</Text>
+        <View style={{ alignItems: 'center', flex: 1 }}>
+          <Text>{props.location}</Text>
+        </View>
+        <Text>{props.driveDuration}</Text>
+        <TouchableOpacity
+          onPress={() => {
+            setMini(!mini);
+          }}>
+          {(!mini && (
+            <MaterialIcons name="remove" size={24} color="#333" />
+          )) || <MaterialIcons name="menu" size={24} color="#333" />}
+        </TouchableOpacity>
+      </View>
+      {!mini && (
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <DriveDirectionButton
+            style = {styles.logo}
+            startAddress = {props.startingAddr}
+            endAddress = {props.destinationAddr}
+          />
+          <Text style={styles.paragraph}>{props.description}</Text>
+        </View>
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  cardContainer: {
+    backgroundColor: '#fff',
+    borderRadius: 5,
+    padding: 1,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 2,
+    //alignItems: 'center',
+    marginTop: 3,
+    opacity: 0.7,
+  },
+  header: {
+    //flex: 1,
+    flexDirection: 'row',
+    borderRadius: 5,
+    //borderWidth: 1,
+    backgroundColor: 'lightgray',
+    alignItems: 'center',
+    //position: 'absolute',
+    marginBottom: 10,
+  },
+  logo: {
+    height: 36,
+    width: 36,
+    marginRight: 10,
+    marginLeft: 10,
+  },
+});
+export default CARD;
+```
+### Drive Direction Button
+```
+import React from 'react';
+import { TouchableOpacity, Image } from 'react-native';
+import * as Linking from 'expo-linking';
+
+const DriveDirectionButton = ({ style, startAddress, endAddress }) => {
+  const openMap = () => {
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${startAddress}&destination=${endAddress}&travelmode=driving`;
+    Linking.openURL(url);
+  };
+
+  return (
+    <TouchableOpacity onPress={openMap}>
+      <Image style={style}
+        source={require('../assets/googleMaps.png')}
+      />
+    </TouchableOpacity>
+  );
+};
+
+export default DriveDirectionButton;
+```
 
 ## chat GPT
 ```
