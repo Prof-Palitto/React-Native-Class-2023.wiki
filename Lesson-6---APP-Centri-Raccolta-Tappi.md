@@ -166,15 +166,104 @@ import turinLocations from './assets/locations'; // i dati dei centri di raccolt
 ```
 // Definiamo il componente principale che mostra la lista dei punti di raccolta
 export default function App() {
-  const [cards, setCards] = useState([...turinLocations]);
-  const [location, setLocation] = useState(null);
+  const [cards, setCards] = useState([...turinLocations]); // la lista dei centri di raccolta
+  const [location, setLocation] = useState(null);          // il centro di raccolta selezionato da utente
   const [errorMsg, setErrorMsg] = useState(null);
 ...
 ```
-NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza, che quando l'utente si sposta, vengoo aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
+NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza dalla posizione dell'utente, che quando l'utente si sposta, vengono aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
 
 Inoltre notate la "strana" sintassi `[...turinLocations]`, questo è per dire di usare una "shallow copy" della lista già esistente in memoria del computer, questo permette di non replicare all'interno della memoria del computer la lista, rendendo il codice più snello ed efficiente.
+```
+### Le funzioni accessorie
+La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell'utente
 
+Per dettagli vedi Lezione 5
+```
+  const getLocation = async () => {
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    console.log('USE EFFECT');
+
+    if (status !== 'granted') {
+      setErrorMsg('Permission to access location was denied');
+      return;
+    }
+    const loc = await Location.getCurrentPositionAsync();
+    console.log(loc);
+    setLocation(loc);
+    setTimeout(getLocation, 10000);
+  };
+```
+La funzione per ordinare i centri di raccolta in base alla distanza dalla posizione attuale dell'utente
+
+
+NOTA: definiamo una SOGLIA (THRESHOLD) al di sotto della quale NON considerare due distanze differenti
+
+Nel caso in cui 2 punti di raccolta siano equidistanti dalla posizione dell'utente, allora si ordinano in ordine alfabetico 
+```
+  const THRESHOLD = 0.1; // Set your threshold value here
+
+  const sortCards = () => {
+    const newCards = [...cards];
+    newCards.sort((a, b) => {
+      if (Math.abs(a.distance - b.distance) < THRESHOLD) {
+        return a.location.localeCompare(b.location); // Sort alphabetically
+      }
+      return a.distance < b.distance ? -1 : 1; // Sort by distance
+    });
+    setCards(newCards);
+  };
+```
+
+### L'aggiornamento della posizione dell'utente
+Il seguente codice viene eseguito quando la posizione dell'utente cambia
+
+Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEffect(funzione, [lista var di stato che vogliamo il codice venga eseguito al loro cambiamento])` in cui specifichiamo nella lista `[location]` cioè la posizione attuale dell'utente
+```
+  useEffect(() => {
+    if (location) { //inutile eseguire il seguente codice nel caso GPS non abbia ancora acquisito la posizione dell'utente
+
+      // ricava la stringa con le coordinate dell'utente
+      const start =
+        JSON.stringify(location.coords.latitude) +
+        ',' +
+        JSON.stringify(location.coords.longitude);
+
+      // segnala che il GPS è stato agganciato e stampa le nuove coordinate della posizione dell'utente
+      text.current = 'GPS connected: your location(' + start + ')';
+
+      // Aggiorniamo i dati relativi alla posizione dell'utente per ognuna dei centri di raccolta 
+      const newCards = [...cards]; // shallow copy della lista che andremo ad aggiornare
+      newCards.map((card, index) => {   // il ciclo che viene eseguito per ogni punto di raccolta nella lista
+
+        // ricava la stringa con le coordinate del punto di raccolta
+        end = card.coordinates.lat + ',' + card.coordinates.lng;
+
+        // accedo alle API di Google Maps per ricavare la distanza e tempo di percorrenza
+        const URL = `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${start}&destinations=${end}&key=AIzaSyB5Pqu48PquPp9lAb6Upxn8jVku0lORJVY`;
+
+        fetch(URL)    // eseguo l'accesso alle API
+          .then((response) => response.json())   // ricevo la risposta in formato JSON e lo converto in oggetto
+          .then((data) => {                      // data contiene l'oggetto derivato dalla risposta di Google Maps
+            if (data.rows.length > 0) {
+              newCards[index].driveDuration =     //inserisco il tempo di percorrenza in macchina
+                data.rows[0].elements[0].duration.text;
+              newCards[index].startingAddr = data.origin_addresses[0];  // memorizzo l'indirizzo della posizione attuale dell'utente
+              newCards[index].distance = data.rows[0].elements[0].distance.text;  //inserisco la distanza di percorrenza in macchina
+              newCards[index].destinationAddr = data.destination_addresses[0];  // memorizzo l'indirizzo del centro di raccolta
+            }
+          })
+          .catch((error) => console.error(error));
+      });
+      setCards(newCards); // Aggiorno la lista 
+      sortCards();        // ordino la lista dei punti di raccolta dal più vicino al più lontano
+    }
+  }, [location]);
+```
+
+
+
+## chat GPT
 ```
 // Questo è il codice per creare una lista di punti di raccolta tappi con React Native
 // Il codice usa i componenti FlatList, Image, TouchableOpacity e MapView per mostrare una lista di punti con le relative immagini e mappe
