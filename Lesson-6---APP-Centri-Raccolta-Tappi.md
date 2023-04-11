@@ -9,6 +9,7 @@ La consegna di ogni gruppo sarà il codice e una presentazione dell'APP per i Li
 I Lions selezioneranno l'APP più gradita da inserire nel Play Store e nell' APP store.
 
 ## 
+```
 // Questo è il codice per creare una lista di punti di raccolta tappi con React Native
 // Il codice usa i componenti FlatList, Image, TouchableOpacity e MapView per mostrare una lista di punti con le relative immagini e mappe
 // Ogni punto ha un nome, un indirizzo, una descrizione e una coordinata geografica
@@ -118,6 +119,18 @@ export default function App() {
 }    
 
 
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    margin: 16,
+  },
+  image: {
     width: 100,
     height: 100,
     margin: 8,
@@ -137,4 +150,5 @@ export default function App() {
     fontSize: 18,
     fontWeight: 'bold',
   },
-});  
+});
+```
