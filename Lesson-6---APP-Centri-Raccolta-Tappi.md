@@ -174,7 +174,7 @@ export default function App() {
 NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza dalla posizione dell'utente, che quando l'utente si sposta, vengono aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
 
 Inoltre notate la "strana" sintassi `[...turinLocations]`, questo è per dire di usare una "shallow copy" della lista già esistente in memoria del computer, questo permette di non replicare all'interno della memoria del computer la lista, rendendo il codice più snello ed efficiente.
-```
+
 ### Le funzioni accessorie
 La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell'utente, aggionata ogni 10 secondi.
 
