@@ -333,7 +333,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import DriveDirectionButton from './DriveDirectionButton';
 
-const CARD = (props) => {
+const CARD = ({props}) => {
   const [mini, setMini] = useState(true);
 
   return (
