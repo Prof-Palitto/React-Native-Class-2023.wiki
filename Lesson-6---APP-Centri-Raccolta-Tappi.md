@@ -169,6 +169,9 @@ export default function App() {
   const [cards, setCards] = useState([...turinLocations]); // la lista dei centri di raccolta
   const [location, setLocation] = useState(null);          // il centro di raccolta selezionato da utente
   const [errorMsg, setErrorMsg] = useState(null);
+
+  let text = useRef('GPS: Connecting...'); // il testo da mostrare inizialmente nella parte alta dello schermo
+
 ...
 ```
 NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza dalla posizione dell'utente, che quando l'utente si sposta, vengono aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
@@ -287,7 +290,6 @@ Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEff
                 props={card}
               />
         )}
-      </View>
     </ImageBackground>
   );
 }
