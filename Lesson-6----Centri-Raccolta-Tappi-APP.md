@@ -23,7 +23,6 @@ const turinLocations = [
     coordinates: { lat: 45.07050, lng: 7.68688 },
     distance: 1.0,
     driveDuration: 1.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
       },
@@ -33,7 +32,6 @@ const turinLocations = [
     coordinates: { lat: 45.06816, lng: 7.68557 },
     distance: '2',
     driveDuration: '2',
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -43,7 +41,6 @@ const turinLocations = [
     coordinates: { lat: 45.06910, lng: 7.69000 },
     distance: 3.0,
     driveDuration: 3.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -53,7 +50,6 @@ const turinLocations = [
     coordinates: { lat: 45.06755, lng: 7.62094 },
     distance: 4.0,
     driveDuration: 4.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -63,7 +59,6 @@ const turinLocations = [
     coordinates: { lat: 45.06971, lng: 7.68827 },
     distance: 5.0,
     driveDuration: 5.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -73,7 +68,6 @@ const turinLocations = [
     coordinates: { lat: 45.06838, lng: 7.68493 },
     distance: 6.0,
     driveDuration: 6.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -83,7 +77,6 @@ const turinLocations = [
     coordinates: { lat: 45.06740, lng: 7.68417 },
     distance: 7.0,
     driveDuration: 7.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -93,7 +86,6 @@ const turinLocations = [
     coordinates: { lat: 45.06957, lng: 7.69168 },
     distance: 8.0,
     driveDuration: 8.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -103,7 +95,6 @@ const turinLocations = [
     coordinates: { lat: 45.06630, lng: 7.71639 },
     distance: 9.0,
     driveDuration: 9.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   },
@@ -113,7 +104,6 @@ const turinLocations = [
     coordinates: { lat: 45.06740, lng: 7.68417 },
     distance: 10.0,
     driveDuration: 10.0,
-    cestinato: false,  
     startingAddr: '',
     destinationAddr: '',
   }];
@@ -166,12 +156,12 @@ import turinLocations from './assets/locations'; // i dati dei centri di raccolt
 ```
 // Definiamo il componente principale che mostra la lista dei punti di raccolta
 export default function App() {
-  const [cards, setCards] = useState([...turinLocations]); // la lista dei centri di raccolta
-  const [location, setLocation] = useState(null);          // il centro di raccolta selezionato da utente
+  const [centriRaccolta, setCentriRaccolta] = useState([...turinLocations]); // la lista dei centri di raccolta
+  const [location, setLocation] = useState(null); // posizione attuale utente
   const [errorMsg, setErrorMsg] = useState(null);
 
-  let text = useRef('GPS: Connecting...'); // il testo da mostrare inizialmente nella parte alta dello schermo
-
+  // testo da mostrare sulla parte dello schermo in alto
+  let text = useRef('GPS: Connecting...');
 ...
 ```
 NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza dalla posizione dell'utente, che quando l'utente si sposta, vengono aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
@@ -183,6 +173,7 @@ La funzione che ci permette di accedere al GPS e ottenere le coordinate della po
 
 Per dettagli vedi Lezione 5
 ```
+  //accede al GPS per trovare la posizione attuale dell'utente
   const getLocation = async () => {
     let { status } = await Location.requestForegroundPermissionsAsync();
     console.log('USE EFFECT');
@@ -197,13 +188,12 @@ Per dettagli vedi Lezione 5
     setTimeout(getLocation, 10000); // richiamo in modo recursivo la funzione stessa ogni 10 sec.
   };
 
-  useEffect(() => { // il seguente codice viene eseguito una sola volta all'avvio dell'APP
-    setTimeout(getLocation, 1000);  
+  useEffect(() => {
+    // il seguente codice viene eseguito una sola volta all'avvio dell'APP
+    setTimeout(getLocation, 1000);
   }, []);
-
 ```
 La funzione per ordinare i centri di raccolta in base alla distanza dalla posizione attuale dell'utente
-
 
 NOTA: definiamo una SOGLIA (THRESHOLD) al di sotto della quale NON considerare due distanze differenti
 
@@ -211,15 +201,15 @@ Nel caso in cui 2 punti di raccolta siano equidistanti dalla posizione dell'uten
 ```
   const THRESHOLD = 0.1; // Set your threshold value here
 
-  const sortCards = () => {
-    const newCards = [...cards];
-    newCards.sort((a, b) => {
+  const sortCentriRaccolta = () => {
+    const newCentriRaccolta = [...centriRaccolta];
+    newCentriRaccolta.sort((a, b) => {
       if (Math.abs(a.distance - b.distance) < THRESHOLD) {
         return a.location.localeCompare(b.location); // Sort alphabetically
       }
       return a.distance < b.distance ? -1 : 1; // Sort by distance
     });
-    setCards(newCards);
+    setCentriRaccolta(newCentriRaccolta);
   };
 ```
 
@@ -229,7 +219,8 @@ Il seguente codice viene eseguito quando la posizione dell'utente cambia
 Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEffect(funzione, [lista var di stato che vogliamo il codice venga eseguito al loro cambiamento])` in cui specifichiamo nella lista `[location]` cioè la posizione attuale dell'utente
 ```
   useEffect(() => {
-    if (location) { //inutile eseguire il seguente codice nel caso GPS non abbia ancora acquisito la posizione dell'utente
+    if (location) {
+      //inutile eseguire il seguente codice nel caso GPS non abbia ancora acquisito la posizione dell'utente
 
       // ricava la stringa con le coordinate dell'utente
       const start =
@@ -240,31 +231,35 @@ Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEff
       // segnala che il GPS è stato agganciato e stampa le nuove coordinate della posizione dell'utente
       text.current = 'GPS connected: your location(' + start + ')';
 
-      // Aggiorniamo i dati relativi alla posizione dell'utente per ognuna dei centri di raccolta 
-      const newCards = [...cards]; // shallow copy della lista che andremo ad aggiornare
-      newCards.map((card, index) => {   // il ciclo che viene eseguito per ogni punto di raccolta nella lista
+      // Aggiorniamo i dati relativi alla posizione dell'utente per ognuna dei centri di raccolta
+      const newCentriRaccolta = [...centriRaccolta]; // shallow copy della lista che andremo ad aggiornare
+      newCentriRaccolta.map((centro, index) => {
+        // il ciclo che viene eseguito per ogni punto di raccolta nella lista
 
         // ricava la stringa con le coordinate del punto di raccolta
-        end = card.coordinates.lat + ',' + card.coordinates.lng;
+        end = centro.coordinates.lat + ',' + centro.coordinates.lng;
 
         // accedo alle API di Google Maps per ricavare la distanza e tempo di percorrenza
         const URL = `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${start}&destinations=${end}&key=AIzaSyB5Pqu48PquPp9lAb6Upxn8jVku0lORJVY`;
 
-        fetch(URL)    // eseguo l'accesso alle API
-          .then((response) => response.json())   // ricevo la risposta in formato JSON e lo converto in oggetto
-          .then((data) => {                      // data contiene l'oggetto derivato dalla risposta di Google Maps
+        fetch(URL) // eseguo l'accesso alle API
+          .then((response) => response.json()) // ricevo la risposta in formato JSON e lo converto in oggetto
+          .then((data) => {
+            // data contiene l'oggetto derivato dalla risposta di Google Maps
             if (data.rows.length > 0) {
-              newCards[index].driveDuration =     //inserisco il tempo di percorrenza in macchina
+              newCentriRaccolta[index].driveDuration = //inserisco il tempo di percorrenza in macchina
                 data.rows[0].elements[0].duration.text;
-              newCards[index].startingAddr = data.origin_addresses[0];  // memorizzo l'indirizzo della posizione attuale dell'utente
-              newCards[index].distance = data.rows[0].elements[0].distance.text;  //inserisco la distanza di percorrenza in macchina
-              newCards[index].destinationAddr = data.destination_addresses[0];  // memorizzo l'indirizzo del centro di raccolta
+              newCentriRaccolta[index].startingAddr = data.origin_addresses[0]; // memorizzo l'indirizzo della posizione attuale dell'utente
+              newCentriRaccolta[index].distance =
+                data.rows[0].elements[0].distance.text; //inserisco la distanza di percorrenza in macchina
+              newCentriRaccolta[index].destinationAddr =
+                data.destination_addresses[0]; // memorizzo l'indirizzo del centro di raccolta
             }
           })
           .catch((error) => console.error(error));
       });
-      setCards(newCards); // Aggiorno la lista 
-      sortCards();        // ordino la lista dei punti di raccolta dal più vicino al più lontano
+      setCentriRaccolta(newCentriRaccolta); // Aggiorno la lista
+      sortCentriRaccolta(); // ordino la lista dei punti di raccolta dal più vicino al più lontano
     }
   }, [location]);
 ```
@@ -278,18 +273,15 @@ Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEff
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.paragraph}>J.C.Maxwell</Text>
-          </View>
         </View>
         <View>
           <Text style={styles.paragraph}>{text.current}</Text>
         </View>
-        {cards.map(
-          (card, index) =>
-              <CARD
-                key={index}
-                props={card}
-              />
-        )}
+      {centriRaccolta.map((centro, index) => (
+        <CARD key={index} cardData={centro} />
+      ))}
+      </View>
+
     </ImageBackground>
   );
 }
@@ -312,17 +304,10 @@ const styles = StyleSheet.create({
 
   paragraph: {
     color: 'white',
-    margin: 12,
+    margin: 10,
     fontSize: 18,
     fontWeight: 'bold',
     //textAlign: 'left',
-  },
-
-  iconContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    //alignItems: 'center',
   },
 });
 ```
@@ -333,17 +318,17 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import DriveDirectionButton from './DriveDirectionButton';
 
-const CARD = ({props}) => {
-  const [mini, setMini] = useState(true);
+const CARD = ({ cardData }) => {
+const [mini, setMini] = useState(true);  // mostrare la scheda espansa o mini
 
   return (
     <View style={styles.cardContainer}>
       <View style={styles.header}>
-        <Text>{props.distance}</Text>
+        <Text>{cardData.distance}</Text>
         <View style={{ alignItems: 'center', flex: 1 }}>
-          <Text>{props.location}</Text>
+          <Text>{cardData.location}</Text>
         </View>
-        <Text>{props.driveDuration}</Text>
+        <Text>{cardData.driveDuration}</Text>
         <TouchableOpacity
           onPress={() => {
             setMini(!mini);
@@ -357,10 +342,10 @@ const CARD = ({props}) => {
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <DriveDirectionButton
             style = {styles.logo}
-            startAddress = {props.startingAddr}
-            endAddress = {props.destinationAddr}
+            startAddress = {cardData.startingAddr}
+            endAddress = {cardData.destinationAddr}
           />
-          <Text style={styles.paragraph}>{props.description}</Text>
+          <Text style={styles.paragraph}>{cardData.description}</Text>
         </View>
       )}
     </View>
@@ -422,149 +407,4 @@ const DriveDirectionButton = ({ style, startAddress, endAddress }) => {
 };
 
 export default DriveDirectionButton;
-```
-
-## chat GPT
-```
-// Questo è il codice per creare una lista di punti di raccolta tappi con React Native
-// Il codice usa i componenti FlatList, Image, TouchableOpacity e MapView per mostrare una lista di punti con le relative immagini e mappe
-// Ogni punto ha un nome, un indirizzo, una descrizione e una coordinata geografica
-// Quando si clicca su un punto, si apre una nuova schermata con la mappa e le informazioni del punto
-
-// Importiamo i componenti necessari
-import React from 'react';
-import { StyleSheet, Text, View, FlatList, Image, TouchableOpacity } from 'react-native';
-import MapView from 'react-native-maps';
-
-// Definiamo i dati dei punti come un array di oggetti
-const data = [
-  {
-    id: '1',
-    name: 'Scuola elementare',
-    address: 'Via Roma 12',
-    description: 'La scuola elementare accetta tappi di plastica da lunedì a venerdì dalle 8 alle 16',
-    image: require('./assets/school.png'),
-    latitude: 45.464664,
-    longitude: 9.18854,
-  },
-  {
-    id: '2',
-    name: 'Supermercato',
-    address: 'Via Milano 33',
-    description: 'Il supermercato accetta tappi di plastica tutti i giorni dalle 9 alle 20',
-    image: require('./assets/supermarket.png'),
-    latitude: 45.465074,
-    longitude: 9.189508,
-  },
-  {
-    id: '3',
-    name: 'Biblioteca',
-    address: 'Via Torino 44',
-    description: 'La biblioteca accetta tappi di plastica da martedì a sabato dalle 10 alle 18',
-    image: require('./assets/library.png'),
-    latitude: 45.463375,
-    longitude: 9.187998,
-  },
-];
-
-// Definiamo il componente principale che mostra la lista dei punti
-export default function App() {
-  // Usiamo uno stato per memorizzare il punto selezionato
-  const [selectedPoint, setSelectedPoint] = React.useState(null);
-
-  // Definiamo una funzione che viene chiamata quando si clicca su un punto
-  const handlePress = (point) => {
-    // Impostiamo lo stato con il punto cliccato
-    setSelectedPoint(point);
-  };
-
-  // Definiamo una funzione che viene chiamata quando si vuole tornare alla lista
-  const handleBack = () => {
-    // Impostiamo lo stato con null per rimuovere il punto selezionato
-    setSelectedPoint(null);
-  };
-
-  // Se c'è un punto selezionato, mostriamo la schermata dei dettagli
-  if (selectedPoint) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.title}>{selectedPoint.name}</Text>
-        <Image source={selectedPoint.image} style={styles.image} />
-        <Text style={styles.address}>{selectedPoint.address}</Text>
-        <Text style={styles.description}>{selectedPoint.description}</Text>
-        <MapView
-          style={styles.map}
-          initialRegion={{
-            latitude: selectedPoint.latitude,
-            longitude: selectedPoint.longitude,
-            latitudeDelta: 0.01,
-            longitudeDelta: 0.01,
-          }}
-        >
-          <MapView.Marker
-            coordinate={{
-              latitude: selectedPoint.latitude,
-              longitude: selectedPoint.longitude,
-            }}
-            title={selectedPoint.name}
-          />
-        </MapView>
-        <TouchableOpacity style={styles.button} onPress={handleBack}>
-          <Text style={styles.buttonText}>Torna alla lista</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  // Altrimenti, mostriamo la lista dei punti
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Punti di raccolta tappi</Text>
-      <FlatList
-        data={data}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <TouchableOpacity onPress={() => handlePress(item)}>
-            <Image source={item.image} style={styles.image} />
-            <Text style={styles.name}>{item.name}</Text>
-          </TouchableOpacity>
-        )}
-      />
-    </View>
-  );
-}    
-
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    margin: 16,
-  },
-  image: {
-    width: 100,
-    height: 100,
-    margin: 8,
-  },
-  name: {
-    fontSize: 18,
-    textAlign: 'center',
-  },
-  button: {
-    backgroundColor: '#FFFFFF',
-    padding: 16,
-    borderRadius: 8,
-    margin: 16,
-  },
-  buttonText: {
-    color: '#000000',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-});
 ```
