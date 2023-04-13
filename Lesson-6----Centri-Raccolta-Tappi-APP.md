@@ -1,4 +1,5 @@
 # Lezione 6 - APP Centri Raccolta Tappi
+[codice SNACK](https://snack.expo.dev/@matteo.palitto/lesson6---raccolta-tappi)
 ## Intro
 Questa lezione realizzeremo una APP che mostra una lista di Centri di Raccolta Tappi, dal più vicino al più lontano rispetto alla posizione attuale dell'utente.
 
