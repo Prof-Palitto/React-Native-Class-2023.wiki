@@ -27,6 +27,7 @@ Potete trovare il codice al seguente <a href="https://snack.expo.dev/@matteo.pal
 </tr>
 </table>
 
+NOTA: non siete obbligati a prendere questa APP come punto di partenza... 
 ## Lista dei punti di raccolta
 I dati sono parte integrante dell’applicazione, il che significa che l’APP non necessita di accedere a un database online. Questo può essere considerato un vantaggio poiché semplifica la nostra applicazione. Tuttavia, se la lista necessitasse di aggiornamento, gli utenti dovranno aggiornare l’APP per ottenere la nuova lista.
 
@@ -132,7 +133,7 @@ export default turinLocations;
 Questi dati possono essere memorizzati in un file, per esempio "puntiDraccolta.js"
 
 ## Google Maps API
-Come per l’APP dei film che abbiamo realizzato nella Lezione 4, anche qui useremo delle API offerte da Google.
+Come per l’APP dei film che abbiamo realizzato nella Lezione 4, anche qui useremo delle API, in questo caso, offerte gentilmente da Google.
 
 In particolare, useremo le API per Google Maps.
 
