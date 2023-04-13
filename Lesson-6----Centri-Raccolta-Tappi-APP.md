@@ -3,16 +3,20 @@
 ## Intro
 <table>
 <tr>
-<td><img src="https://user-images.githubusercontent.com/94290557/231792843-0f354e6d-8afa-42da-b6d4-97d35da8eb21.png" /></td><td>
+<td><img src="https://user-images.githubusercontent.com/94290557/231792843-0f354e6d-8afa-42da-b6d4-97d35da8eb21.png" />
+
+Questo vuole essere un semplice punto di partenza per la realizzazione dell’APP per i Lions che ogni gruppo realizzerà.
+
+</td>
+<td>
 In questa lezione realizzeremo un’APP che mostra una lista di Centri di Raccolta Tappi, dal più vicino al più lontano rispetto alla posizione attuale dell’utente.
 <br><br>
 Ogni scheda contenente le informazioni di un centro di raccolta può essere in forma minimizzata o, se premuto il pulsante a destra del titolo, in forma espansa.
-
+<br><br>
 Nella forma minimizzata viene mostrata una barra con il nome del Centro di Raccolta. A sinistra c’è la distanza e a destra il tempo di percorrenza dalla posizione attuale dell’utente.
-
+<br><br>
 Nella forma espansa, oltre alla barra viene visualizzata un’area in cui sono racchiusi un pulsante per poter accedere direttamente a Google Maps con le indicazioni per raggiungere la destinazione e alcuni dettagli in formato testuale sul Centro di Raccolta.
 <br><br>
-Questo vuole essere un semplice punto di partenza per la realizzazione dell’APP per i Lions che ogni gruppo realizzerà.
 <br><br>
 La consegna di ogni gruppo sarà il codice e una presentazione dell’APP per i Lions.
 <br><br>
