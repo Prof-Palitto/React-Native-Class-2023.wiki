@@ -1,16 +1,31 @@
 # Lezione 6 - APP Centri Raccolta Tappi
-[codice SNACK](https://snack.expo.dev/@matteo.palitto/lesson6---raccolta-tappi)
+
 ## Intro
-Questa lezione realizzeremo una APP che mostra una lista di Centri di Raccolta Tappi, dal più vicino al più lontano rispetto alla posizione attuale dell'utente.
+<table>
+<tr>
+<td><img src="https://user-images.githubusercontent.com/94290557/231792843-0f354e6d-8afa-42da-b6d4-97d35da8eb21.png" /></td><td>
+In questa lezione realizzeremo un’APP che mostra una lista di Centri di Raccolta Tappi, dal più vicino al più lontano rispetto alla posizione attuale dell’utente.
+<br><br>
+Ogni scheda contenente le informazioni di un centro di raccolta può essere in forma minimizzata o, se premuto il pulsante a destra del titolo, in forma espansa.
 
-Questo vuole essere un semplice punto di partenza per la realizzazione dell'APP per i Lions che ogni gruppo realizzerà.
+Nella forma minimizzata viene mostrata una barra con il nome del Centro di Raccolta. A sinistra c’è la distanza e a destra il tempo di percorrenza dalla posizione attuale dell’utente.
 
-La consegna di ogni gruppo sarà il codice e una presentazione dell'APP per i Lions.
-
-I Lions selezioneranno l'APP più gradita da inserire nel Play Store e nell' APP store.
+Nella forma espansa, oltre alla barra viene visualizzata un’area in cui sono racchiusi un pulsante per poter accedere direttamente a Google Maps con le indicazioni per raggiungere la destinazione e alcuni dettagli in formato testuale sul Centro di Raccolta.
+<br><br>
+Questo vuole essere un semplice punto di partenza per la realizzazione dell’APP per i Lions che ogni gruppo realizzerà.
+<br><br>
+La consegna di ogni gruppo sarà il codice e una presentazione dell’APP per i Lions.
+<br><br>
+I Lions selezioneranno l’APP più gradita da inserire nel Play Store e nell’App Store.
+<br><br>
+Potete trovare il codice al seguente <a href="https://snack.expo.dev/@matteo.palitto/lesson6---raccolta-tappi">SNACK</a>
+</td>
+</tr>
+</table>
 
 ## Lista dei punti di raccolta
-I dati sono parte integrante dell'Applicazione, questo significa che l'APP non necessita di accedere ad un DB online, e questo può essere considerato un PLUS visto che semplifica la nostra applicazione... ma se eventualmente la lista necessitasse di aggiornamento, questo implica che gli utenti dovranno aggiornare l'App per ottenere la nuova lista.
+I dati sono parte integrante dell’applicazione, il che significa che l’APP non necessita di accedere a un database online. Questo può essere considerato un vantaggio poiché semplifica la nostra applicazione. Tuttavia, se la lista necessitasse di aggiornamento, gli utenti dovranno aggiornare l’APP per ottenere la nuova lista.
+
 
 ```
 // Definiamo i dati dei punti come un array di oggetti
@@ -110,22 +125,22 @@ const turinLocations = [
   }];
 export default turinLocations;
 ```
-Questi dati possono essere memorizzati in un file, per esempio "locations.js"
+Questi dati possono essere memorizzati in un file, per esempio "puntiDraccolta.js"
 
 ## Google Maps API
-Come per l'APP dei film che abbiamo realizzato nella Lezione 4, anche qui usiamo delle API che sono offerte da Google.
+Come per l’APP dei film che abbiamo realizzato nella Lezione 4, anche qui useremo delle API offerte da Google.
 
-In particolare useremo le API per Google Maps.
+In particolare, useremo le API per Google Maps.
 
-Date le coordinate geografica (latitudine e longitudine) del luogo di partenza e del luogo di arrivo viene fornita la distanza e il tempo di percorrenza.
+Date le coordinate geografiche (latitudine e longitudine) del luogo di partenza e del luogo di arrivo, verrà fornita la distanza e il tempo di percorrenza.
 
-Il luogo di partenza verrà ottenuto accedendo al GPS  e leggendo le coordinate della posizione attuale dell'utente.
+Il luogo di partenza verrà ottenuto accedendo al GPS e leggendo le coordinate della posizione attuale dell’utente.
 
 Il luogo di destinazione sarà uno dei punti di raccolta.
 
-NOTA: nel codice troverete una KEY per accedere alle API, questo verrà eventualmente sostituito con quello offerto da i Lions.
+NOTA: nel codice troverete una chiave per accedere alle API. Questa verrà eventualmente sostituita con quella offerta dai Lions.
 
-Al termine delle lezioni il KEY fornito nel codice terminerà di funzionare.
+Al termine delle lezioni, la chiave fornita nel codice smetterà di funzionare.
 
 ## Il codice
 ```
@@ -165,14 +180,16 @@ export default function App() {
   let text = useRef('GPS: Connecting...');
 ...
 ```
-NOTA: la lista dei centri di raccolta sono memorizzati in una variabile di stato, questo perchè contengono le informazioni come la distanza dalla posizione dell'utente, che quando l'utente si sposta, vengono aggiornate, e noi vogliamo che anche la schermata rifletta l'aggionamento stesso.
+NOTA: la lista dei centri di raccolta è memorizzata in una variabile di stato perché contiene informazioni come la distanza dalla posizione dell’utente. Quando l’utente si sposta, queste informazioni vengono aggiornate e vogliamo che anche la schermata rifletta l’aggiornamento.
 
-Inoltre notate la "strana" sintassi `[...turinLocations]`, questo è per dire di usare una "shallow copy" della lista già esistente in memoria del computer, questo permette di non replicare all'interno della memoria del computer la lista, rendendo il codice più snello ed efficiente.
+Inoltre, notate la “strana” sintassi [...turinLocations]. Questo serve per indicare di usare una “shallow copy” della lista già esistente in memoria del computer. Ciò permette di non replicare all’interno della memoria del computer la lista, rendendo il codice più snello ed efficiente.
 
 ### Le funzioni accessorie
-La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell'utente, aggionata ogni 10 secondi.
 
-Per dettagli vedi Lezione 5
+#### getLocation()
+La funzione che ci permette di accedere al GPS e ottenere le coordinate della posizione attuale dell’utente, aggiornata ogni 10 secondi.
+
+Per dettagli, vedi Lezione 5.
 ```
   //accede al GPS per trovare la posizione attuale dell'utente
   const getLocation = async () => {
@@ -194,11 +211,13 @@ Per dettagli vedi Lezione 5
     setTimeout(getLocation, 1000);
   }, []);
 ```
-La funzione per ordinare i centri di raccolta in base alla distanza dalla posizione attuale dell'utente
 
-NOTA: definiamo una SOGLIA (THRESHOLD) al di sotto della quale NON considerare due distanze differenti
+#### sortCentriRaccolta()
+La funzione per ordinare i centri di raccolta in base alla distanza dalla posizione attuale dell’utente.
 
-Nel caso in cui 2 punti di raccolta siano equidistanti dalla posizione dell'utente, allora si ordinano in ordine alfabetico 
+NOTA: definiamo una soglia al di sotto della quale non considerare due distanze differenti.
+
+Nel caso in cui due punti di raccolta siano equidistanti dalla posizione dell’utente, allora si ordinano in ordine alfabetico.
 ```
   const THRESHOLD = 0.1; // Set your threshold value here
 
@@ -215,9 +234,9 @@ Nel caso in cui 2 punti di raccolta siano equidistanti dalla posizione dell'uten
 ```
 
 ### L'aggiornamento della posizione dell'utente
-Il seguente codice viene eseguito quando la posizione dell'utente cambia
+Il seguente codice viene eseguito quando la posizione dell’utente cambia.
 
-Per ottenere il controllo di quando eseguire questo codice usiamo l'Hook `useEffect(funzione, [lista var di stato che vogliamo il codice venga eseguito al loro cambiamento])` in cui specifichiamo nella lista `[location]` cioè la posizione attuale dell'utente
+Per ottenere il controllo di quando eseguire questo codice, usiamo l’Hook useEffect(funzione, [lista var di stato che vogliamo il codice venga eseguito al loro cambiamento]) in cui specifichiamo nella lista [location], cioè la posizione attuale dell’utente.
 ```
   useEffect(() => {
     if (location) {
